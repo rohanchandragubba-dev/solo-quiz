@@ -1,0 +1,574 @@
+/* ══════════════════════════════════════════════
+   ANIMATIONS STYLESHEET
+   ══════════════════════════════════════════════ */
+
+/* ── KEYFRAMES ── */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.6;
+  }
+
+  90% {
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: translateY(-10vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px var(--purple-main));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px var(--purple-main));
+    transform: scale(1.1);
+  }
+}
+
+@keyframes glitch-1 {
+
+  0%,
+  96%,
+  100% {
+    clip-path: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  97% {
+    clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+    transform: translateX(-3px);
+    opacity: 0.7;
+  }
+
+  98% {
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    transform: translateX(3px);
+    opacity: 0.7;
+  }
+
+  99% {
+    clip-path: polygon(0 45%, 100% 45%, 100% 55%, 0 55%);
+    transform: translateX(-2px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes glitch-2 {
+
+  0%,
+  93%,
+  100% {
+    clip-path: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  94% {
+    clip-path: polygon(0 50%, 100% 50%, 100% 60%, 0 60%);
+    transform: translateX(3px);
+    opacity: 0.7;
+  }
+
+  95% {
+    clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%);
+    transform: translateX(-3px);
+    opacity: 0.7;
+  }
+
+  96% {
+    clip-path: polygon(0 70%, 100% 70%, 100% 85%, 0 85%);
+    transform: translateX(2px);
+    opacity: 0.7;
+  }
+}
+
+@keyframes s-rank-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.5), 0 0 30px rgba(124, 58, 237, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.8), 0 0 50px rgba(124, 58, 237, 0.4);
+  }
+}
+
+@keyframes btn-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 4px 25px rgba(124, 58, 237, 0.6), 0 0 40px rgba(124, 58, 237, 0.2);
+  }
+}
+
+@keyframes pulse-badge {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes correct-flash {
+  0% {
+    transform: scale(1);
+    box-shadow: none;
+  }
+
+  30% {
+    transform: scale(1.02);
+    box-shadow: 0 0 20px rgba(74, 222, 128, 0.5);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  15% {
+    transform: translateX(-8px);
+  }
+
+  30% {
+    transform: translateX(8px);
+  }
+
+  45% {
+    transform: translateX(-6px);
+  }
+
+  60% {
+    transform: translateX(6px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+
+  90% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.85);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-15px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(15px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@keyframes crown-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 1), 0 0 40px rgba(245, 158, 11, 0.4);
+  }
+}
+
+@keyframes timer-pulse {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px var(--red-main));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 12px var(--red-main));
+  }
+}
+
+@keyframes rank-up-burst {
+  0% {
+    transform: scale(0.5) rotate(-10deg);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scale(1.2) rotate(5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes count-up {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes notif-enter {
+  from {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes notif-exit {
+  from {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes chart-bar-grow {
+  from {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+
+  to {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes dungeonEntrance {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+    opacity: 0;
+  }
+
+  100% {
+    clip-path: circle(150% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes xp-rush {
+  0% {
+    width: 0%;
+  }
+
+  100% {
+    width: var(--target-width);
+  }
+}
+
+/* ── STAGGER ANIMATIONS ── */
+.animate-stagger .animate-item {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: slideInUp 0.5s ease forwards;
+}
+
+.animate-stagger .animate-item:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.animate-stagger .animate-item:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.animate-stagger .animate-item:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.animate-stagger .animate-item:nth-child(4) {
+  animation-delay: 0.26s;
+}
+
+.animate-stagger .animate-item:nth-child(5) {
+  animation-delay: 0.33s;
+}
+
+.animate-stagger .animate-item:nth-child(6) {
+  animation-delay: 0.4s;
+}
+
+.animate-stagger .animate-item:nth-child(7) {
+  animation-delay: 0.47s;
+}
+
+.animate-stagger .animate-item:nth-child(8) {
+  animation-delay: 0.54s;
+}
+
+.animate-stagger .animate-item:nth-child(n+9) {
+  animation-delay: 0.6s;
+}
+
+.animate-item {
+  opacity: 0;
+  animation: slideInUp 0.5s ease 0.1s forwards;
+}
+
+/* .page.active overrides are applied via JS class toggling, not CSS resets */
+
+/* ── RANK UP OVERLAY ── */
+.rank-up-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.rank-up-badge {
+  font-size: 6rem;
+  animation: rank-up-burst 0.8s ease both;
+  margin-bottom: 1.5rem;
+}
+
+.rank-up-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 2rem;
+  color: var(--gold-main);
+  letter-spacing: 0.2em;
+  animation: slideInUp 0.5s ease 0.3s both;
+  text-shadow: 0 0 30px var(--gold-main);
+}
+
+.rank-up-new-rank {
+  font-family: 'Orbitron', monospace;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--purple-light);
+  animation: rank-up-burst 0.8s ease 0.5s both;
+  text-shadow: 0 0 50px var(--purple-main);
+  margin: 0.5rem 0;
+}
+
+.rank-up-desc {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  animation: slideInUp 0.5s ease 0.7s both;
+  margin-bottom: 2rem;
+}
+
+.rank-up-continue {
+  animation: slideInUp 0.5s ease 0.9s both;
+}
+
+.rank-up-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ── DUNGEON PROGRESS OVERLAY ── */
+.dungeon-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 7000;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: dungeonEntrance 0.8s ease both;
+}
+
+.dungeon-loading-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.5rem;
+  color: var(--purple-light);
+  letter-spacing: 0.2em;
+  margin-bottom: 2rem;
+}
+
+.dungeon-loading-bar {
+  width: 300px;
+  height: 6px;
+  background: var(--bg-card);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.dungeon-loading-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple-dark), var(--purple-main));
+  border-radius: 3px;
+  animation: xp-rush 1.5s ease forwards;
+  --target-width: 100%;
+}
+
+/* ── NEW: ANTI-GRAVITY FLOATING EFFECTS ── */
+.float-out-up {
+  animation: floatOutUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.float-in-up {
+  animation: floatInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes floatOutUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-50px) scale(0.95); opacity: 0; }
+}
+
+@keyframes floatInUp {
+  0% { transform: translateY(50px) scale(0.95); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* ── NEW: NEON GLITCH BUTTON ── */
+.btn-neon-glitch {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-neon-glitch:hover {
+  background: rgba(0, 243, 255, 0.1);
+  border-color: #00f3ff;
+  color: #00f3ff;
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.5), 0 0 30px rgba(0, 243, 255, 0.2);
+  animation: glitch-neon 0.3s infinite alternate;
+}
+
+@keyframes glitch-neon {
+  0% { text-shadow: 2px 0 #00f3ff, -2px 0 #ff00c8; }
+  100% { text-shadow: -2px 0 #00f3ff, 2px 0 #ff00c8; }
+}
+
+@keyframes system-mana-shimmer {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+@keyframes arise-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+    border-color: rgba(0, 229, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.6), 0 0 30px rgba(0, 229, 255, 0.2);
+    border-color: #00e5ff;
+  }
+}

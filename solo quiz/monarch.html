@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLO QUIZ - MONARCH EDITION</title>
+  <meta name="description" content="Enter the Dungeon. Prove your worth. Rise from E-Rank to S-Rank Hunter in the ultimate coding quiz system." />
+  <link rel="stylesheet" href="css/main.css?v=CARD_FIX_V3" />
+  <link rel="stylesheet" href="css/animations.css?v=CARD_FIX_V3" />
+  <link rel="stylesheet" href="css/notifications.css?v=CARD_FIX_V3" />
+  <link rel="stylesheet" href="css/aura_waves.css?v=CARD_FIX_V3" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="page-home" data-page="home">
+
+  <!-- GLOBAL BACKGROUND -->
+  <canvas id="antiGravityCanvas"></canvas>
+  
+  <div class="aura-container">
+    <div class="shadow-particles"></div>
+    <svg class="aura-waves" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="aura-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2b0054" stop-opacity="0" />
+          <stop offset="60%" stop-color="#2b0054" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#0a0a0a" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <path class="wave wave-1" d="M0,0 C300,40 600,0 900,40 C1200,80 1500,40 1800,80 L1800,120 L0,120 Z" />
+      <path class="wave wave-2" d="M0,40 C400,0 800,80 1200,40 C1600,0 2000,80 2400,40 L2400,120 L0,120 Z" />
+      <path class="wave wave-3" d="M0,20 C200,60 400,0 600,40 C800,80 1000,40 1200,80 L1200,120 L0,120 Z" />
+    </svg>
+    <div class="neon-runes"></div>
+  </div>
+
+  <!-- NOTIFICATION CONTAINER -->
+  <div id="notification-container" class="notification-container"></div>
+
+  <!-- SYSTEM ALERT OVERLAY -->
+  <div id="system-alert-overlay" class="system-alert-overlay hidden">
+    <div class="system-alert-box">
+      <div class="system-alert-icon">⚠</div>
+      <div class="system-alert-title" id="system-alert-title">SYSTEM NOTIFICATION</div>
+      <div class="system-alert-msg" id="system-alert-msg"></div>
+      <button class="btn-system-confirm" id="system-alert-confirm">CONFIRM</button>
+    </div>
+  </div>
+
+  <!-- LOADING SCREEN -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-content">
+      <div class="loading-rune-circle">
+        <div class="rune-ring rune-ring-1"></div>
+        <div class="rune-ring rune-ring-2"></div>
+        <div class="rune-ring rune-ring-3"></div>
+        <div class="loading-quiz-pop">QUIZ</div>
+      </div>
+      <div class="loading-text">SYSTEM INITIALIZING...</div>
+      <div class="loading-bar-wrap"><div class="loading-bar-fill" id="loading-bar"></div></div>
+      <div class="loading-sub">Awakening your hunter potential</div>
+    </div>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-nav">
+    <div class="sidebar-logo" onclick="showPage('home')" style="cursor:pointer">
+      <span class="logo-icon"><img id="kamish-logo-img" src="images/blood-swords.png" alt="Kamish" /></span>
+      <span class="logo-text">Solo Quiz</span>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav id="top-nav-menu">
+      <ul class="nav-links">
+        <li><a href="#" class="nav-link active" data-page="home" onclick="showPage('home')">Gate</a></li>
+        <li><a href="#" class="nav-link" data-page="register" onclick="showPage('register')">Hunter Profile</a></li>
+        <li><a href="#" class="nav-link" data-page="quiz" onclick="showPage('quiz')">Enter Dungeon</a></li>
+        <li><a href="#" class="nav-link" data-page="results" onclick="showPage('results')">Rankings</a></li>
+        <li><a href="#" class="nav-link" data-page="performance" onclick="showPage('performance')">Power Level</a></li>
+        <li><a href="#" class="nav-link" data-page="dsa" onclick="showPage('dsa')">Inventory</a></li>
+        <li><a href="#" class="nav-link" data-page="notifications" onclick="showPage('notifications')">System Notifications</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <div class="top-nav-hunter" id="top-nav-hunter" onclick="showPage('register')" title="Hunter Profile">
+        <div class="tn-hunter-info">
+          <div class="tn-hunter-name" id="tn-hunter-name">Guest</div>
+          <div class="tn-hunter-rank-wrap">
+            <span class="tn-hunter-rank" id="tn-hunter-rank">E-RANK</span>
+            <div class="tn-xp-bar"><div class="tn-xp-fill" id="tn-xp-fill"></div></div>
+          </div>
+        </div>
+        <div class="tn-hunter-avatar" id="tn-hunter-avatar">?</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+
+    <!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+    <section id="page-home" class="page active">
+      <div class="home-hero animate-stagger">
+        <div class="hero-badge animate-item">⚔ SYSTEM: Hunter Quiz Activated</div>
+        <h1 class="hero-title animate-item">
+          Arise, <span class="highlight-s">Hunter</span>
+        </h1>
+        <p class="hero-subtitle animate-item">Enter the dungeon. Test your knowledge. Level up your rank. Only the strongest hunters survive the quiz gates.</p>
+        
+        <div class="hero-actions animate-item">
+          <button class="btn-primary btn-glow" onclick="showPage('quiz')">Enter Dungeon</button>
+          <button class="btn-secondary" onclick="showPage('admin')">System Panel</button>
+        </div>
+
+        <!-- NEW BOTTOM ACTION CARDS -->
+        <div class="hero-stats animate-item dashboard-grid">
+          <div class="stat-card" onclick="showPage('quiz')">
+            <div class="stat-icon">⚔</div>
+            <div class="stat-val">Enter Dungeon</div>
+            <div class="stat-label">Choose topic and begin trial</div>
+          </div>
+          <div class="stat-card" onclick="showPage('register')">
+            <div class="stat-icon">👤</div>
+            <div class="stat-val">Hunter Profile</div>
+            <div class="stat-label">Customize your hunter name</div>
+          </div>
+          <div class="stat-card" onclick="showPage('performance')">
+            <div class="stat-icon">📊</div>
+            <div class="stat-val">Power Level</div>
+            <div class="stat-label">View scores and rankings</div>
+          </div>
+          <div class="stat-card" onclick="showPage('admin')">
+            <div class="stat-icon">🛡</div>
+            <div class="stat-val">System Panel</div>
+            <div class="stat-label">Full control over raids</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RANK REQUIREMENTS INFO -->
+      <div class="rank-info-grid animate-stagger">
+        <div class="rank-info-card animate-item" style="--rank-color:#a8a8b3">
+          <div class="rank-info-badge">E</div>
+          <div class="rank-info-title">E-RANK Hunter</div>
+          <div class="rank-info-desc">Starting rank. Complete <strong>2 dungeons</strong> with 50%+ to advance.</div>
+        </div>
+        <div class="rank-info-card animate-item" style="--rank-color:#4ade80">
+          <div class="rank-info-badge" style="background:linear-gradient(135deg,#166534,#4ade80)">D</div>
+          <div class="rank-info-title">D-RANK Hunter</div>
+          <div class="rank-info-desc">Complete <strong>3 dungeons</strong> with 60%+ to advance.</div>
+        </div>
+        <div class="rank-info-card animate-item" style="--rank-color:#60a5fa">
+          <div class="rank-info-badge" style="background:linear-gradient(135deg,#1e40af,#60a5fa)">C</div>
+          <div class="rank-info-title">C-RANK Hunter</div>
+          <div class="rank-info-desc">Complete <strong>4 dungeons</strong> with 65%+ to advance.</div>
+        </div>
+        <div class="rank-info-card animate-item" style="--rank-color:#c084fc">
+          <div class="rank-info-badge" style="background:linear-gradient(135deg,#6b21a8,#c084fc)">B</div>
+          <div class="rank-info-title">B-RANK Hunter</div>
+          <div class="rank-info-desc">Complete <strong>4 dungeons</strong> with 70%+ to advance.</div>
+        </div>
+        <div class="rank-info-card animate-item" style="--rank-color:#f59e0b">
+          <div class="rank-info-badge" style="background:linear-gradient(135deg,#b45309,#f59e0b)">A</div>
+          <div class="rank-info-title">A-RANK Hunter</div>
+          <div class="rank-info-desc">Complete <strong>5 dungeons</strong> with 75%+ to advance.</div>
+        </div>
+        <div class="rank-info-card animate-item s-glow" style="--rank-color:#7c3aed">
+          <div class="rank-info-badge" style="background:linear-gradient(135deg,#4c1d95,#7c3aed)">S</div>
+          <div class="rank-info-title">S-RANK Hunter</div>
+          <div class="rank-info-desc">The pinnacle. Arise to become the Shadow Monarch of knowledge.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ LOGIN PAGE ═══════════════════ -->
+    <section id="page-register" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">👤</span>
+          <h1 class="page-title">Hunter Profile</h1>
+        </div>
+        <p class="page-subtitle">Customize your identity within the System.</p>
+      </div>
+
+      <div class="auth-layout animate-item">
+        <div class="card auth-card">
+          <div class="auth-tabs" style="display:flex; gap:1rem; margin-bottom:1.5rem; border-bottom:1px solid rgba(0,195,255,0.3); padding-bottom:1rem;">
+            <div style="flex:1; color:#00f3ff; font-family:'Orbitron',sans-serif; font-weight:700; font-size:1.1rem; text-shadow:0 0 10px rgba(0,195,255,0.5); text-align:center;">REGISTER</div>
+          </div>
+          
+          <div id="auth-form-container">
+            <div class="form-group">
+              <label class="form-label" style="color:#E6E6FA; font-size:1.2rem; margin-bottom:0.5rem; display:block; text-shadow: 0 0 8px rgba(230,230,250,0.3);">HUNTER NAME</label>
+              <input type="text" id="profile-name-input" class="form-input" placeholder="Enter Hunter Name..." />
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" style="color:#E6E6FA; font-size:1.2rem; margin-bottom:0.5rem; display:block; text-shadow: 0 0 8px rgba(230,230,250,0.3);">HUNTER PASSWORD</label>
+              <input type="password" id="profile-pass-input" class="form-input" placeholder="Enter Hunter Password..." />
+            </div>
+            <button class="arise-ultimate-btn" onclick="window.updateHunterName()">
+              <span class="arise-text-premium">ARISE</span>
+            </button>
+          </div>
+
+          <div style="margin-top: 1.5rem; text-align: center; color: #00f3ff; font-size: 1.2rem; text-shadow: 0 0 8px rgba(0,243,255,0.4);">
+            Your progress is saved locally on this device.
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ═══════════════════ DUNGEON / QUIZ PAGE ═══════════════════ -->
+    <section id="page-quiz" class="page">
+      
+      <!-- SETUP AREA -->
+      <div id="quiz-setup-area">
+        <div class="page-header animate-item">
+          <div class="page-title-wrapper">
+            <span class="page-icon">⚔</span>
+            <h1 class="page-title">Dungeon Entrance</h1>
+          </div>
+          <p class="page-subtitle">Select your dimensional rift topic and enter.</p>
+        </div>
+
+
+
+        <div class="section-title animate-item">〔 Select Topic 〕</div>
+        <div class="topics-grid animate-stagger" id="topics-grid">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="card animate-item" id="qb-difficulty-card" style="margin-top:2rem; background: rgba(4, 11, 22, 0.95) !important;">
+          <div class="card-header"><span class="card-icon">🔥</span><h2>Dungeon Settings</h2></div>
+          <div class="difficulty-row">
+            <div class="diff-option" data-diff="easy" onclick="selectDifficulty('easy')">
+              <div class="diff-icon">🟢</div>
+              <div class="diff-name">Easy</div>
+              <div class="diff-desc">Basic questions, 5 min timer</div>
+            </div>
+            <div class="diff-option active" data-diff="normal" onclick="selectDifficulty('normal')">
+              <div class="diff-icon">🔵</div>
+              <div class="diff-name">Normal</div>
+              <div class="diff-desc">Mixed questions, 3 min timer</div>
+            </div>
+            <div class="diff-option" data-diff="hard" onclick="selectDifficulty('hard')">
+              <div class="diff-icon">🔴</div>
+              <div class="diff-name">Hard</div>
+              <div class="diff-desc">Advanced questions, 2 min timer</div>
+            </div>
+          </div>
+          <button class="btn-primary btn-glow" id="enter-dungeon-btn" style="max-width:300px; margin: 0 auto; display:block;" onclick="startDungeon()">⚔ Initiate Trial</button>
+        </div>
+      </div>
+
+      <!-- PLAY AREA -->
+      <div id="quiz-play-area" style="display:none;">
+        <!-- QUIZ HEADER -->
+        <div class="quiz-header animate-item">
+        <div class="quiz-meta">
+          <div class="quiz-topic" id="quiz-topic-label">Topic</div>
+          <div class="quiz-hunter-name" id="quiz-hunter-label">Hunter</div>
+        </div>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-q-counter" id="quiz-q-counter">1 / 15</div>
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-progress-fill"></div></div>
+        </div>
+        <div class="quiz-timer-wrap">
+          <svg class="timer-svg" viewBox="0 0 60 60">
+            <circle class="timer-bg" cx="30" cy="30" r="26"/>
+            <circle class="timer-ring" id="timer-ring" cx="30" cy="30" r="26" stroke-dasharray="163.4" stroke-dashoffset="0"/>
+          </svg>
+          <div class="timer-text" id="timer-text">3:00</div>
+        </div>
+        <button class="btn-danger btn-sm" onclick="exitQuiz()" style="margin-left: 1rem; height: 40px; white-space: nowrap;">
+          <span class="btn-icon">🚪</span> ABANDON
+        </button>
+      </div>
+
+      <!-- SCORE LIVE -->
+      <div class="quiz-score-live animate-item">
+        <span class="score-live-label">Score:</span>
+        <span class="score-live-val" id="quiz-live-score">0</span>
+        <span class="score-live-label">/ <span id="quiz-live-total">0</span></span>
+      </div>
+
+      <!-- QUESTION CARD -->
+      <div class="question-card animate-item" id="question-card">
+        <div class="question-number" id="q-number">Question 1</div>
+        <div class="question-text" id="q-text">Loading question...</div>
+        <div class="options-grid" id="options-grid">
+          <!-- Options populated by JS -->
+        </div>
+      </div>
+
+        <!-- FEEDBACK OVERLAY -->
+        <div class="feedback-overlay hidden" id="feedback-overlay" style="position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(3,7,18,0.85); backdrop-filter:blur(8px); z-index:999; display:flex; justify-content:center; align-items:center;">
+          <div class="feedback-box" id="feedback-box" style="background:#1e1e2f; padding:3rem; border-radius:12px; text-align:center; max-width:500px; border:2px solid #8b5cf6; box-shadow:0 0 30px rgba(139,92,246,0.3);">
+            <div class="feedback-icon" id="feedback-icon" style="font-size:4rem; margin-bottom:1rem;">✓</div>
+            <div class="feedback-msg" id="feedback-msg" style="font-size:1.8rem; font-weight:bold; margin-bottom:1rem; color:#fff;">Correct!</div>
+            <div class="feedback-explanation" id="feedback-explanation" style="color:#9ca3af; margin-bottom:2rem; line-height:1.5;"></div>
+            
+            <div class="quiz-controls animate-item">
+              <button class="btn-secondary" onclick="skipQuestion()" id="skip-btn" style="display:none">Skip →</button>
+              <button class="btn-primary btn-glow" onclick="nextQuestion()" id="next-btn" style="display:inline-block; margin:0 auto; width:100%;">Next Question →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ RESULTS PAGE ═══════════════════ -->
+    <section id="page-results" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">🏆</span>
+          <h1 class="page-title">Hunter Rankings</h1>
+        </div>
+        <p class="page-subtitle">The Guild's eternal leaderboard — sorted by glory.</p>
+      </div>
+
+      <!-- LAST RESULT CARD -->
+      <div id="last-result-card" class="card result-highlight-card animate-item hidden">
+        <div class="result-title">⚔ Dungeon Cleared! ⚔</div>
+        <div class="result-grid">
+          <div class="result-circle">
+            <svg viewBox="0 0 120 120">
+              <circle class="result-circle-bg" cx="60" cy="60" r="50"/>
+              <circle class="result-circle-fill" id="result-circle-fill" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+            </svg>
+            <div class="result-circle-text">
+              <div class="result-pct" id="result-pct">0%</div>
+              <div class="result-pct-label">Score</div>
+            </div>
+          </div>
+          <div class="result-details">
+            <div class="result-stat"><span class="rs-label">Hunter</span><span class="rs-val" id="res-hunter-name">—</span></div>
+            <div class="result-stat"><span class="rs-label">Topic</span><span class="rs-val" id="res-topic">—</span></div>
+            <div class="result-stat"><span class="rs-label">Score</span><span class="rs-val" id="res-score">0 / 0</span></div>
+            <div class="result-stat"><span class="rs-label">Rank</span><span class="rs-val" id="res-rank">—</span></div>
+            <div class="result-stat"><span class="rs-label">XP Gained</span><span class="rs-val" id="res-xp">+0 XP</span></div>
+            <div class="result-rank-progress" id="res-rank-progress"></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="showPage('quiz')">🗡 Enter Another Dungeon</button>
+          <button class="btn-secondary" onclick="showPage('home')">🏠 Return to Gate</button>
+        </div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="card animate-item">
+        <div class="card-header">
+          <span class="card-icon">👑</span>
+          <h2>Guild Leaderboard</h2>
+          <div class="leaderboard-filters">
+            <button class="filter-btn active" onclick="filterLeaderboard('all', this)">All</button>
+            <button class="filter-btn" onclick="filterLeaderboard('S', this)">S</button>
+            <button class="filter-btn" onclick="filterLeaderboard('A', this)">A</button>
+            <button class="filter-btn" onclick="filterLeaderboard('B', this)">B</button>
+          </div>
+        </div>
+        <div class="leaderboard-list" id="leaderboard-list">
+          <div class="empty-state">No attempts recorded yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ PERFORMANCE PAGE ═══════════════════ -->
+    <section id="page-performance" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">📊</span>
+          <h1 class="page-title">Performance Dashboard</h1>
+        </div>
+        <p class="page-subtitle">Analyze your battle statistics across all dungeons.</p>
+      </div>
+
+      <div class="shadow-monarch-vault-banner animate-item">
+        <span class="smv-icon">👁</span>
+        <span class="smv-text">Shadow Monarch Vault</span>
+        <span class="smv-icon">👁</span>
+      </div>
+
+      <!-- ── HERO ROW: Hunter card + Stats side by side ── -->
+      <div class="perf-hero-row animate-stagger">
+
+        <!-- Hunter Identity Card -->
+        <div class="card animate-item" id="perf-hunter-card">
+          <div style="text-align:center; padding:1.5rem 1rem;">
+            <div style="font-size:3.5rem; margin-bottom:0.75rem; filter:drop-shadow(0 0 15px rgba(168,85,247,0.6));">⚔</div>
+            <div style="font-family:'Orbitron',monospace; font-size:1.2rem; color:var(--purple-light); margin-bottom:0.5rem;" id="perf-hunter-display-name">—</div>
+            <div style="font-family:'Orbitron',monospace; font-size:3rem; font-weight:900; color:var(--gold-main); text-shadow:0 0 25px var(--gold-main); line-height:1;" id="perf-hunter-display-rank">E</div>
+            <div style="color:var(--text-muted); font-size:0.8rem; letter-spacing:0.15em; margin-top:0.35rem;">CURRENT RANK</div>
+          </div>
+        </div>
+
+        <!-- Stats Overview 2x2 Grid -->
+        <div class="stats-overview animate-stagger" id="perf-overview">
+          <div class="stat-overview-card animate-item">
+            <div class="soc-icon">🗡</div>
+            <div class="soc-val" id="perf-total-attempts">0</div>
+            <div class="soc-label">Total Dungeons</div>
+          </div>
+          <div class="stat-overview-card animate-item">
+            <div class="soc-icon">⭐</div>
+            <div class="soc-val" id="perf-avg-score">0%</div>
+            <div class="soc-label">Average Score</div>
+          </div>
+          <div class="stat-overview-card animate-item">
+            <div class="soc-icon">🔥</div>
+            <div class="soc-val" id="perf-high-score">0%</div>
+            <div class="soc-label">Best Performance</div>
+          </div>
+          <div class="stat-overview-card animate-item">
+            <div class="soc-icon">🧪</div>
+            <div class="soc-val" id="perf-low-score">0%</div>
+            <div class="soc-label">Lowest Score</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CHARTS -->
+      <div class="charts-row animate-stagger">
+        <div class="card animate-item">
+          <div class="card-header"><span class="card-icon">📈</span><h2>Score History</h2></div>
+          <div style="height:130px; position:relative;">
+            <canvas id="score-chart" width="300" height="130"></canvas>
+          </div>
+        </div>
+        <div class="card animate-item">
+          <div class="card-header"><span class="card-icon">📚</span><h2>Topic Performance</h2></div>
+          <div style="height:130px; position:relative;">
+            <canvas id="topic-chart" width="300" height="130"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOPIC BREAKDOWN -->
+      <div class="card animate-item">
+        <div class="card-header"><span class="card-icon">🎯</span><h2>Topic Breakdown</h2></div>
+        <div class="topic-breakdown" id="topic-breakdown">
+          <div class="empty-state">No dungeon data available.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ ADMIN PAGE ═══════════════════ -->
+    <section id="page-admin" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">🛡</span>
+          <h1 class="page-title">Admin — Shadow Monarch's Vault</h1>
+        </div>
+        <p class="page-subtitle">Manage the question bank and system settings.</p>
+      </div>
+
+      <!-- ADMIN LOGIN -->
+      <div class="card animate-item" id="admin-login-card">
+        <div class="card-header"><span class="card-icon">🔐</span><h2>Admin Authentication</h2></div>
+        <div class="form-group">
+          <input type="password" id="admin-pass" class="form-input" placeholder="Enter admin password..." />
+        </div>
+        <button class="btn-primary" onclick="adminLogin()">🔑 Access Vault</button>
+      </div>
+
+      <!-- ADMIN PANEL (hidden until login) -->
+      <div id="admin-panel" class="hidden">
+        <!-- QUESTION ADD FORM -->
+        <div class="card animate-item">
+          <div class="card-header"><span class="card-icon">➕</span><h2>Add Question</h2></div>
+          <div class="form-group">
+            <label class="form-label">Select Topic</label>
+            <select id="admin-topic" class="form-input"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Question Text</label>
+            <textarea id="admin-q-text" class="form-input form-textarea" placeholder="Enter question..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Options (one per field)</label>
+            <input type="text" id="admin-opt-a" class="form-input" placeholder="Option A" />
+            <input type="text" id="admin-opt-b" class="form-input" style="margin-top:.5rem" placeholder="Option B" />
+            <input type="text" id="admin-opt-c" class="form-input" style="margin-top:.5rem" placeholder="Option C" />
+            <input type="text" id="admin-opt-d" class="form-input" style="margin-top:.5rem" placeholder="Option D" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correct Answer</label>
+            <select id="admin-correct" class="form-input">
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Explanation (optional)</label>
+            <input type="text" id="admin-explanation" class="form-input" placeholder="Brief explanation..." />
+          </div>
+          <button class="btn-primary" onclick="addQuestion()">➕ Add to Question Bank</button>
+        </div>
+
+        <!-- QUESTION BANK VIEW -->
+        <div class="card animate-item">
+          <div class="card-header">
+            <span class="card-icon">📚</span>
+            <h2>Question Bank</h2>
+            <div class="admin-q-stats" id="admin-q-stats">0 questions</div>
+          </div>
+          <div class="admin-filters">
+            <select id="admin-filter-topic" class="form-input" onchange="renderAdminQuestions()" style="flex:1">
+              <option value="">All Topics</option>
+            </select>
+            <input type="text" id="admin-search-q" class="form-input" placeholder="🔍 Search questions..." oninput="renderAdminQuestions()" style="flex:2" />
+          </div>
+          <div class="admin-questions-list" id="admin-questions-list">
+            <div class="empty-state">No questions yet. Add some above.</div>
+          </div>
+        </div>
+
+        <!-- DATA MANAGEMENT -->
+        <div class="card animate-item">
+          <div class="card-header"><span class="card-icon">💾</span><h2>Data Management</h2></div>
+          <div class="data-actions">
+            <button class="btn-secondary" onclick="exportData()">📤 Export Data</button>
+            <button class="btn-secondary" onclick="clearAllAttempts()">🗑 Clear All Attempts</button>
+            <button class="btn-danger" onclick="resetSystem()">⚠ Reset System</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ INVENTORY PAGE ═══════════════════ -->
+    <section id="page-dsa" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">📜</span>
+          <h1 class="page-title">MONARCH VAULT</h1>
+        </div>
+        <p class="page-subtitle">Shadow Monarch's Vault of Assets.</p>
+      </div>
+
+      <!-- Bubble Grid -->
+      <div class="dsa-bubble-grid animate-stagger" id="dsa-bubbles">
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Arrays')">Arrays</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('LinkedLists')">Linked<br>Lists</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('StacksQueues')">Stacks &<br>Queues</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Trees')">Trees</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Graphs')">Graphs</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Sorting')">Sorting</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Searching')">Searching</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('HashTables')">Hash<br>Tables</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('DynamicProgramming')">Dynamic<br>Prog.</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Heaps')">Heaps</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Strings')">Strings</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Recursion')">Recursion<br>& Backtrack</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Greedy')">Greedy</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('BitManipulation')">Bit<br>Manipulation</div>
+        <div class="dsa-bubble animate-item" onclick="openDSAModal('Tries')">Tries</div>
+      </div>
+
+      <!-- Enlarged Notes Modal/Section -->
+      <div id="dsa-enlarged-view" class="hidden" style="margin-top:2rem;">
+         <button class="btn-secondary btn-glow" onclick="closeDSAModal()" style="margin-bottom:1.5rem;">← Return to Bubbles</button>
+         <div class="card dsa-enlarged-card">
+          <div class="dsa-modal-nav" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; padding:0 1rem;">
+             <button class="btn-secondary btn-glow" onclick="prevDSAPage()" id="dsa-prev-btn">← Previous</button>
+             <div class="page-counter" style="color:var(--cyan-main); font-family:'Orbitron', sans-serif; font-size:0.9rem; letter-spacing:2px;">
+                PAGE <span id="dsa-current-page">1</span> / <span id="dsa-total-pages">8</span>
+             </div>
+             <button class="btn-secondary btn-glow" onclick="nextDSAPage()" id="dsa-next-btn">Next →</button>
+          </div>
+          <div id="dsa-modal-content" class="dsa-content"></div>
+         </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ NOTIFICATIONS PAGE ═══════════════════ -->
+    <section id="page-notifications" class="page">
+      <div class="page-header animate-item">
+        <div class="page-title-wrapper">
+          <span class="page-icon">🔔</span>
+          <h1 class="page-title">System Notifications</h1>
+        </div>
+        <p class="page-subtitle">Messages from the System. Do not ignore them.</p>
+      </div>
+      <div class="notif-actions animate-item">
+        <button class="btn-secondary" onclick="markAllRead()">✓ Mark All Read</button>
+        <button class="btn-danger" onclick="clearNotifications()">🗑 Clear All</button>
+      </div>
+      <div class="notifications-full-list animate-stagger" id="notifications-full-list">
+        <div class="empty-state">No system notifications.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Legacy Scripts (migrating to modules soon) -->
+  <script src="js/data.js?v=CARD_FIX_V3"></script>
+  <script src="js/questions.js?v=CARD_FIX_V3"></script>
+  <script src="js/dsa_compendium.js?v=CARD_FIX_V3"></script>
+  <script src="js/gate_monarch_final.js?v=CARD_FIX_V3"></script>
+  <script src="js/quiz.js?v=CARD_FIX_V3"></script>
+  <script src="js/ui.js?v=CARD_FIX_V3"></script>
+  <script src="js/admin.js?v=CARD_FIX_V3"></script>
+  <script src="js/notifications.js?v=CARD_FIX_V3"></script>
+  <script src="js/charts.js?v=CARD_FIX_V3"></script>
+  <script src="js/app.js?v=CARD_FIX_V3"></script>
+  <script src="js/antigravity.js?v=CARD_FIX_V3"></script>
+
+  <!-- LOADING SCREEN FALLBACK — always hides the overlay -->
+  <script>
+    (function () {
+      var screen = document.getElementById('loading-screen');
+      var bar    = document.getElementById('loading-bar');
+      if (!screen) return;
+
+      // If app.js already hid the screen, do nothing
+      if (screen.style.display === 'none' || screen.classList.contains('hidden')) return;
+
+      var start = null;
+      var DURATION = 1600; // ms to fill bar
+
+      function animateBar(ts) {
+        if (!start) start = ts;
+        var pct = Math.min((ts - start) / DURATION * 100, 100);
+        if (bar) bar.style.width = pct + '%';
+        if (pct < 100) {
+          requestAnimationFrame(animateBar);
+        } else {
+          // Small pause then fade out
+          setTimeout(function () {
+            screen.style.transition = 'opacity 0.6s ease';
+            screen.style.opacity   = '0';
+            setTimeout(function () {
+              screen.style.display = 'none';
+            }, 650);
+          }, 300);
+        }
+      }
+
+      // Only run if app.js hasn't already kicked off its own init within 200ms
+      setTimeout(function () {
+        if (screen.style.display !== 'none' && !screen.classList.contains('hidden')) {
+          requestAnimationFrame(animateBar);
+        }
+      }, 200);
+    })();
+  </script>
+</body>
+</html>

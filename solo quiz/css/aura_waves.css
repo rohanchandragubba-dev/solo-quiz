@@ -1,0 +1,121 @@
+/* aura_waves.css — Shadow Aura Wave Component */
+
+.aura-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 180px;
+    z-index: -1;
+    pointer-events: none;
+    overflow: hidden;
+    background: linear-gradient(to top, #0a0a0a 0%, transparent 100%);
+}
+
+.aura-waves {
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 20px rgba(43, 0, 84, 0.4));
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: -100%;
+    width: 300%;
+    height: 100%;
+    fill: url(#aura-gradient);
+    opacity: 0.6;
+    filter: blur(8px);
+    transform-origin: bottom;
+}
+
+.wave-1 {
+    animation: wave-move 12s linear infinite, wave-pulse 6s ease-in-out infinite alternate;
+    opacity: 0.7;
+    filter: blur(12px);
+}
+
+.wave-2 {
+    animation: wave-move 18s linear infinite reverse, wave-pulse 8s ease-in-out infinite alternate-reverse;
+    opacity: 0.5;
+    filter: blur(18px);
+    bottom: -5px;
+}
+
+.wave-3 {
+    animation: wave-move 25s linear infinite, wave-pulse 10s ease-in-out infinite alternate;
+    opacity: 0.3;
+    filter: blur(25px);
+    bottom: -10px;
+}
+
+@keyframes wave-move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(33.33%); }
+}
+
+@keyframes wave-pulse {
+    0% { transform: scaleY(0.8) translateY(10px); opacity: 0.4; }
+    100% { transform: scaleY(1.2) translateY(0); opacity: 0.8; }
+}
+
+/* Shadow Aura Particles */
+.shadow-particles {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(43, 0, 84, 0.3), transparent 70%);
+    mix-blend-mode: screen;
+    animation: particle-aura 10s infinite alternate;
+}
+
+@keyframes particle-aura {
+    0% { opacity: 0.3; transform: translateY(20px); }
+    100% { opacity: 0.6; transform: translateY(0); }
+}
+
+/* Ethereal Smoke Effect */
+.aura-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(#noise)"/></svg>');
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+}
+
+/* Neon Glowing Runes */
+.neon-runes {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-image: radial-gradient(circle, rgba(0, 243, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.2;
+    filter: blur(1px);
+    animation: runes-pulse 4s infinite alternate;
+}
+
+.neon-runes::before {
+    content: 'ᚱ ᚢ ᚾ ᛖ ᛋ ᚦ ᚠ ᚢ ᚦ ᚬ ᚱ ᚴ ᚼ ᚽ ᚾ ᛁ ᛅ ᛋ ᛏ ᛒ ᛘ ᛚ ᛦ';
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    color: #00f3ff;
+    text-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+    letter-spacing: 2rem;
+    opacity: 0.3;
+}
+
+@keyframes runes-pulse {
+    0% { opacity: 0.1; transform: scale(1); }
+    100% { opacity: 0.3; transform: scale(1.05); }
+}
